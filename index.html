@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6366f1">
+<meta name="description"
+      content="GPAly - GPA and CGPA Calculator for BIS students">
+<title>GPAly | BIS GPA Calculator</title>
+
+<style>
+:root {
+    --bg: #f5f6fc;
+    --card: #ffffff;
+    --soft: #f0f2fb;
+    --text: #172038;
+    --muted: #64748b;
+    --border: #e4e7f2;
+    --primary: #5557e8;
+    --purple: #8654eb;
+    --accent: #07865f;
+    --accent-bg: #e4f8ef;
+    --danger: #df435c;
+    --warn: #b7791f;
+    --shadow: 0 5px 24px rgba(33, 44, 90, .045);
+    --gradient: linear-gradient(125deg, #4f46df, #8050e9);
+}
+
+html[data-theme="dark"] {
+    --bg: #0c1020;
+    --card: #161d30;
+    --soft: #202940;
+    --text: #f1f5ff;
+    --muted: #a1aec6;
+    --border: #2a3550;
+    --primary: #a5a6ff;
+    --purple: #bc9aff;
+    --accent: #4adeac;
+    --accent-bg: #123c36;
+    --danger: #fb8292;
+    --warn: #f8c467;
+    --shadow: 0 5px 24px rgba(0, 0, 0, .12);
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    transition: background .25s, color .25s;
+    line-height: 1.55;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    transition: transform .18s, background .2s, opacity .2s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: min(100%, 780px);
+    margin: auto;
+    padding: 0 17px 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 0;
+    gap: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.logo {
+    background: var(--gradient);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #6366f139;
+}
+
+.brand-name {
+    font-size: 26px;
+    font-weight: 850;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.brand-name span {
+    color: var(--primary);
+}
+
+.brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tool {
+    height: 42px;
+    min-width: 42px;
+    padding: 0 12px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+}
+
+#themeBtn {
+    font-size: 21px;
+}
+
+.hero {
+    background: var(--gradient);
+    color: white;
+    padding: 24px;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 26px #6366f127;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 35px solid #ffffff0e;
+    width: 180px;
+    height: 180px;
+    right: -65px;
+    top: -80px;
+}
+
+.hero::after {
+    width: 100px;
+    height: 100px;
+    right: 50px;
+    top: 120px;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    display: inline-flex;
+    padding: 6px 11px;
+    border-radius: 9px;
+    background: #ffffff20;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .4px;
+}
+
+.hero h1 {
+    font-size: clamp(24px, 6vw, 32px);
+    margin: 15px 0 4px;
+    letter-spacing: -.6px;
+    line-height: 1.3;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 13px;
+    opacity: .85;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 21px;
+    padding-top: 17px;
+    border-top: 1px solid #ffffff32;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat + .stat {
+    border-inline-start: 1px solid #ffffff32;
+}
+
+.stat strong {
+    font-size: 23px;
+    display: block;
+    line-height: 1.1;
+}
+
+.stat span {
+    display: block;
+    opacity: .86;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 5px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    margin: 21px 0;
+}
+
+.tabs button,
+.switch button {
+    background: transparent;
+    color: var(--muted);
+    padding: 12px 5px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.tabs button.active {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: 0 3px 10px #192b5610;
+}
+
+.panel {
+    padding: 19px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 13px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 750;
+}
+
+h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.switch {
+    display: flex;
+    padding: 4px;
+    border: 1px solid var(--border);
+    background: var(--soft);
+    border-radius: 12px;
+    gap: 3px;
+}
+
+.switch button {
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+.switch button.active {
+    background: var(--gradient);
+    color: white;
+}
+
+.field {
+    margin-top: 13px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    min-height: 48px;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    background: var(--soft);
+    color: var(--text);
+    padding: 12px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #6366f11c;
+}
+
+input.invalid {
+    border-color: var(--danger);
+}
+
+input::placeholder {
+    color: var(--muted);
+    opacity: .72;
+    font-weight: 400;
+}
+
+details {
+    margin-top: 15px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.course {
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+    margin-bottom: 12px;
+    transition: transform .2s, border .2s;
+}
+
+.course:focus-within {
+    border-color: var(--primary);
+}
+
+.course-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.course-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--icon);
+    background: color-mix(in srgb, var(--icon) 13%, transparent);
+}
+
+.course-name {
+    font-size: 14px;
+    font-weight: 720;
+    line-height: 1.45;
+}
+
+.course-meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.non-gpa {
+    color: var(--warn);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--warn) 12%, transparent);
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.course-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px 77px;
+    gap: 9px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.course-bottom input,
+.course-bottom select {
+    text-align: center;
+    direction: ltr;
+    padding: 11px 6px;
+}
+
+.badge {
+    background: var(--soft);
+    border-radius: 13px;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    line-height: 1.3;
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.badge small {
+    font-size: 10px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.badge.filled {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.badge.excellent {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.badge.failed {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 14px 0 7px;
+}
+
+.progress {
+    background: var(--soft);
+    border-radius: 10px;
+    height: 7px;
+    overflow: hidden;
+    margin-bottom: 17px;
+}
+
+.progress div {
+    height: 100%;
+    background: var(--gradient);
+    width: 0%;
+    border-radius: 10px;
+    transition: width .4s ease;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    border-radius: 16px;
+    color: white;
+    background: var(--gradient);
+    font-weight: 700;
+    box-shadow: 0 6px 18px #6366f12e;
+    margin: 7px 0;
+}
+
+.reset {
+    width: 100%;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 13px;
+    font-size: 13px;
+}
+
+.error {
+    font-size: 13px;
+    color: var(--danger);
+    text-align: center;
+    margin: 7px 0;
+}
+
+.result {
+    text-align: center;
+    margin-top: 14px;
+    padding: 24px 19px;
+}
+
+.result-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.ring-wrap {
+    position: relative;
+    width: 184px;
+    height: 184px;
+    margin: 17px auto;
+}
+
+.ring-wrap svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-track {
+    stroke: var(--soft);
+}
+
+.ring-value {
+    stroke: url(#ringGradient);
+    stroke-linecap: round;
+    stroke-dasharray: 465;
+    stroke-dashoffset: 465;
+    transition: stroke-dashoffset .8s ease;
+}
+
+.ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#resultValue {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.ring-center small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.result-stat {
+    background: var(--soft);
+    border-radius: 14px;
+    padding: 14px 8px;
+}
+
+.result-stat span {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+}
+
+.result-stat strong {
+    font-size: 20px;
+    display: block;
+    margin-top: 4px;
+}
+
+.change {
+    display: inline-block;
+    background: var(--accent-bg);
+    color: var(--accent);
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 20px;
+    margin: 4px;
+}
+
+.negative {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+}
+
+.note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.scale {
+    padding: 16px 18px;
+}
+
+.scale details {
+    margin: 0;
+}
+
+.scale summary {
+    font-size: 14px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 17px;
+    font-size: 13px;
+    text-align: center;
+}
+
+th, td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--soft);
+    color: var(--muted);
+}
+
+td:nth-child(2) {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 22px 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.creator {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px 10px 9px;
+    margin-top: 18px;
+    border: 1px solid #ffffff45;
+    border-radius: 16px;
+    background: #ffffff17;
+    text-align: left;
+    max-width: 100%;
+}
+.creator-mark {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    background: #fff;
+    color: #5546df;
+    border-radius: 12px;
+    font-weight: 850;
+    font-size: 15px;
+    letter-spacing: -.6px;
+    box-shadow: 0 3px 12px #23206026;
+}
+.creator-text { display: flex; flex-direction: column; line-height: 1.25; }
+.creator-text span { font-size: 10px; opacity: .92; font-weight: 600; }
+.creator-text strong { font-size: 15px; font-weight: 750; }
+#hoursNote { margin-top: 8px; }
+.course-bottom > * { min-width: 0; }
+.course-bottom select { text-overflow: ellipsis; }
+.field input[type=number] { direction: ltr; text-align: start; }
+.switch button { min-height: 40px; }
+.course-header > div:last-child { min-width: 0; }
+.result-stat { min-width: 0; }
+.result-stat span { overflow-wrap: anywhere; }
+.result-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media(max-width: 400px) {
+    .result-stats.three .result-stat strong { font-size: 17px; }
+    .creator { margin-top: 15px; padding: 8px 11px 8px 8px; }
+    .creator-mark { width: 33px; height: 33px; flex-basis: 33px; }
+    .creator-text strong { font-size: 14px; }
+}
+
+
+html[dir="rtl"] body {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+html[dir="rtl"] .hero h1 {
+    letter-spacing: 0;
+}
+
+@media (min-width: 670px) {
+    .container {
+        padding-inline: 25px;
+    }
+
+    #courseList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .course {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin-bottom: 0;
+    }
+
+    .hero {
+        padding: 32px;
+    }
+
+    .result-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 370px) {
+    .container {
+        padding-inline: 12px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .course {
+        padding: 13px;
+    }
+
+    .course-bottom {
+        grid-template-columns: minmax(0, 1fr) 58px 65px;
+        gap: 6px;
+    }
+
+    .hero {
+        padding: 19px;
+    }
+
+    .switch button {
+        padding-inline: 8px;
+    }
+
+    .tabs button {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header>
+    <div class="brand">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 9L12 4L22 9L12 14Z"/>
+                <path d="M6 11V17Q12 21 18 17V11"/>
+                <path d="M22 9V16"/>
+            </svg>
+        </div>
+
+        <div>
+            <div class="brand-name" dir="ltr">
+                GPA<span>ly</span>
+            </div>
+            <div class="brand-sub" dir="ltr">
+                RST • BIS
+            </div>
+        </div>
+    </div>
+
+    <div class="tools">
+        <button class="tool" id="langBtn">العربية</button>
+        <button class="tool" id="themeBtn"
+                aria-label="Toggle theme">☾</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-tag" dir="ltr">
+        RST • BIS
+    </div>
+
+    <h1 data-i18n="welcome"></h1>
+    <p data-i18n="subtitle"></p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="courseCount">6</strong>
+            <span data-i18n="courses"></span>
+        </div>
+
+        <div class="stat">
+            <strong id="registeredHours">16</strong>
+            <span data-i18n="registered"></span>
+        </div>
+
+        <div class="stat">
+            <strong id="gpaHours">14</strong>
+            <span data-i18n="gpaHours"></span>
+        </div>
+    </div>
+    <div class="creator" dir="ltr" aria-label="Developed by Hamdy Mohamed">
+        <span class="creator-mark" aria-hidden="true">HM</span>
+        <div class="creator-text"><span>Developed by</span><strong>Hamdy Mohamed</strong></div>
+    </div>
+</section>
+
+<nav class="tabs" aria-label="Calculator">
+    <button data-tab="gpa" class="active"
+            data-i18n="semester"></button>
+    <button data-tab="cgpa"
+            data-i18n="cumulative"></button>
+    <button data-tab="target"
+            data-i18n="target"></button>
+</nav>
+
+<section class="panel" id="previousPanel" hidden>
+    <h3 data-i18n="academic"></h3>
+
+    <div class="field">
+        <label for="oldGPA" data-i18n="previousCGPA"></label>
+        <input type="number" id="oldGPA" min="0" max="4"
+               step="0.001" inputmode="decimal"
+               placeholder="0.00 — 4.00">
+    </div>
+
+    <div class="field" id="targetField" hidden>
+        <label for="targetGPA" data-i18n="desired"></label>
+        <input type="number" id="targetGPA"
+               min="0" max="4" step="0.001"
+               inputmode="decimal" placeholder="3.50">
+    </div>
+
+    <div class="field">
+        <label for="studentType" data-i18n="studentType"></label>
+        <select id="studentType">
+            <option value="regular" data-i18n="regular"></option>
+            <option value="custom" data-i18n="custom"></option>
+        </select>
+        <p class="small" id="hoursNote"></p>
+    </div>
+    <div class="field" id="customHoursField" hidden>
+        <label for="oldHours" data-i18n="previousHours"></label>
+        <input type="number" id="oldHours" min="1" step="1" inputmode="numeric" placeholder="27">
+    </div>
+</section>
+
+<section id="coursesPanel">
+    <div class="section-title">
+        <h2 data-i18n="yourCourses"></h2>
+
+        <div class="switch">
+            <button data-mode="marks" class="active"
+                    data-i18n="marks"></button>
+            <button data-mode="grades"
+                    data-i18n="grades"></button>
+        </div>
+    </div>
+
+    <div id="courseList"></div>
+
+    <div class="progress-info">
+        <span data-i18n="progress"></span>
+        <span id="progressText" dir="ltr">0 / 5</span>
+    </div>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <p class="small" data-i18n="communicationNote"></p>
+    
+</section>
+
+<button id="calculateBtn" class="primary-btn"></button>
+<div class="error" id="error" role="alert"></div>
+
+<section class="panel result"
+         id="resultPanel" aria-live="polite" hidden>
+
+    <div class="result-title" id="resultTitle"></div>
+
+    <div class="ring-wrap">
+        <svg viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+                <linearGradient id="ringGradient">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+            </defs>
+
+            <circle class="ring-track"
+                    cx="90" cy="90" r="74"
+                    fill="none" stroke-width="13"/>
+
+            <circle class="ring-value" id="resultRing"
+                    cx="90" cy="90" r="74"
+                    fill="none" stroke-width="13"/>
+        </svg>
+
+        <div class="ring-center">
+            <div id="resultValue" dir="ltr">0.00</div>
+            <small id="outOf" dir="ltr">/ 4.00</small>
+        </div>
+    </div>
+
+    <div id="resultChange" hidden></div>
+    <div id="resultStats" class="result-stats"></div>
+    <p id="resultNote" class="note"></p>
+</section>
+
+<button class="reset" id="resetBtn"
+        data-i18n="reset"></button>
+
+<section class="panel scale">
+    <details>
+        <summary data-i18n="gradingScale"></summary>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-i18n="score"></th>
+                    <th data-i18n="grade"></th>
+                    <th data-i18n="points"></th>
+                </tr>
+            </thead>
+            <tbody id="scaleBody"></tbody>
+        </table>
+        <p class="small" data-i18n="gradeExceptions"></p>
+    </details>
+</section>
+
+<footer>
+    <div dir="ltr">© 2026 GPAly · Version 1.1</div>
+    <p class="small" data-i18n="disclaimer"></p>
+</footer>
+
+</main>
+
+<script>
+// ===========================================
+// GPAly - Designed & Developed by Hamdy Mohamed
+// ===========================================
+
+const $ = id => document.getElementById(id);
+
+const translations = {
+    en: {
+        welcome: "Calculate your GPA",
+        subtitle: "Your academic progress, made simple.",
+        courses: "Courses",
+        registered: "Registered CH",
+        gpaHours: "GPA Hours",
+        semester: "GPA",
+        cumulative: "CGPA",
+        target: "Target GPA",
+        academic: "Previous Academic Data",
+        previousCGPA: "Previous CGPA",
+        desired: "Target Cumulative GPA",
+
+        studentType: "Previous study hours",
+        regular: "Regular student · 24 GPA hours",
+        custom: "Different GPA hours",
+        previousHours: "Previous GPA hours",
+
+        hoursNote: "24 GPA hours assumed for the standard first-year plan.",
+        customHoursNote: "Use hours counted in your CGPA, not Total Passed CH.",
+        yourCourses: "Your Courses",
+        marks: "Marks",
+        grades: "Grades",
+        grade: "Grade",
+        points: "Points",
+        score: "Score %",
+        nonGPA: "Non-GPA",
+        progress: "GPA courses completed",
+        communicationNote: "Communication Skills does not affect GPA. Its grade is optional.",
+        calcGPA: "Calculate GPA",
+        calcCGPA: "Calculate CGPA",
+        calcTarget: "Calculate Required GPA",
+        reset: "↻  Reset All",
+        gradingScale: "RST Grading Scale",
+        resultGPA: "YOUR SEMESTER GPA",
+        resultCGPA: "YOUR NEW CGPA",
+        resultTarget: "REQUIRED SEMESTER GPA",
+
+        passed: "Passed Courses",
+        completed: "GPA Courses",
+        old: "Previous CGPA",
+        newHours: "Total GPA Hours",
+        maxCGPA: "Maximum CGPA",
+        minimumCGPA: "Minimum CGPA",
+        targetValue: "Target CGPA",
+        fill: "Enter all five GPA course grades correctly.",
+        invalidOld: "Enter a valid previous CGPA from 0 to 4.",
+        invalidTarget: "Enter a valid target CGPA from 0 to 4.",
+        invalidHours: "Enter valid previous GPA hours.",
+
+        estimated: "Estimate based on your previous CGPA and GPA hours.",
+
+        impossible: "This target is not achievable this semester. Your maximum possible CGPA is shown below.",
+        already: "Your target is maintained even with a semester GPA of zero.",
+        achievable: "This is the theoretical minimum required. Available grade combinations may require a slightly higher GPA.",
+        enter: "0 – 100",
+        choose: "Select",
+        confirmReset: "Clear all entered grades and academic data?",
+        disclaimer: "Independent student tool. Not an official university service.",
+        theme: "Switch color theme",
+        changeLang: "Change language",
+        delta: "CGPA change",
+        total: "Current CH",
+
+        invalidMark: "Invalid score",
+        absence: "Absent from final without accepted excuse",
+        continued: "Continued",
+        incomplete: "Incomplete",
+        withdrawn: "Withdrawn",
+        noHours: "No courses currently count toward GPA.",
+        targetNote: "Assumes all 14 GPA hours this semester.",
+        gradeExceptions: "Abs: zero points. Con, I, W: excluded from GPA hours.",
+
+    },
+
+    ar: {
+        welcome: "احسب معدلك بسهولة",
+        subtitle: "تابع مستواك الأكاديمي بطريقة أبسط.",
+        courses: "المواد",
+        registered: "الساعات المسجلة",
+        gpaHours: "ساعات المعدل",
+        semester: "المعدل الفصلي",
+        cumulative: "التراكمي",
+        target: "المعدل المستهدف",
+        academic: "البيانات الأكاديمية السابقة",
+        previousCGPA: "المعدل التراكمي السابق",
+        desired: "المعدل التراكمي المستهدف",
+
+        studentType: "ساعات الدراسة السابقة",
+        regular: "طالب بالخطة العادية · 24 ساعة معدل",
+        custom: "عدد ساعات مختلف",
+        previousHours: "الساعات السابقة المحتسبة في المعدل",
+
+        hoursNote: "نفترض 24 ساعة محتسبة لطلاب خطة السنة الأولى العادية.",
+        customHoursNote: "أدخل ساعات المعدل فقط، وليس إجمالي الساعات المجتازة (Total Passed CH).",
+        yourCourses: "مواد الترم",
+        marks: "الدرجات",
+        grades: "التقديرات",
+        grade: "التقدير",
+        points: "النقاط",
+        score: "النسبة المئوية",
+        nonGPA: "غير محتسبة",
+        progress: "المواد المحتسبة المكتملة",
+        communicationNote: "مادة مهارات التواصل لا تؤثر على المعدل وإدخال درجتها اختياري.",
+        calcGPA: "احسب المعدل الفصلي",
+        calcCGPA: "احسب المعدل التراكمي",
+        calcTarget: "احسب المعدل المطلوب",
+        reset: "↻  مسح جميع البيانات",
+        gradingScale: "جدول التقديرات بالجامعة",
+        resultGPA: "معدلك الفصلي",
+        resultCGPA: "معدلك التراكمي الجديد",
+        resultTarget: "المعدل الفصلي المطلوب",
+
+        passed: "المواد الناجحة",
+        completed: "المواد المحتسبة",
+        old: "التراكمي السابق",
+        newHours: "إجمالي ساعات المعدل",
+        maxCGPA: "أقصى معدل تراكمي",
+        minimumCGPA: "أدنى معدل تراكمي",
+        targetValue: "المعدل المستهدف",
+        fill: "أدخل درجات المواد الخمس المحتسبة بشكل صحيح.",
+        invalidOld: "أدخل معدلًا تراكميًا سابقًا صحيحًا من صفر إلى 4.",
+        invalidTarget: "أدخل معدلًا مستهدفًا صحيحًا من صفر إلى 4.",
+        invalidHours: "أدخل عدد الساعات السابقة بشكل صحيح.",
+
+        estimated: "النتيجة تقديرية حسب التراكمي والساعات المحتسبة السابقة.",
+
+        impossible: "لا يمكن الوصول لهذا الهدف خلال الترم الحالي. أقصى معدل ممكن موضح بالأسفل.",
+        already: "يمكن الحفاظ على هدفك حتى لو كان المعدل الفصلي صفرًا.",
+        achievable: "ده الحد الأدنى النظري المطلوب، وقد تحتاج معدلًا أعلى قليلًا حسب التقديرات المتاحة.",
+        enter: "0 – 100",
+        choose: "اختر",
+        confirmReset: "هل تريد مسح جميع الدرجات والبيانات الأكاديمية؟",
+        disclaimer: "أداة طلابية مستقلة وليست خدمة رسمية تابعة للجامعة.",
+        theme: "تغيير المظهر",
+        changeLang: "تغيير اللغة",
+        delta: "التغير في المعدل",
+        total: "ساعات الترم",
+
+        invalidMark: "درجة غير صحيحة",
+        absence: "غياب عن النهائي دون عذر مقبول",
+        continued: "مقرر مستمر",
+        incomplete: "مقرر غير مكتمل",
+        withdrawn: "انسحاب",
+        noHours: "لا توجد ساعات محتسبة في المعدل حاليًا.",
+        targetNote: "الحساب على أساس 14 ساعة محتسبة في الترم.",
+        gradeExceptions: "Abs: صفر. حالات Con وI وW لا تدخل ساعاتها في المعدل.",
+
+    }
+};
+
+const scale = [
+    { min: 96, grade: "A+", points: 4.0 },
+    { min: 92, grade: "A",  points: 3.7 },
+    { min: 88, grade: "A-", points: 3.4 },
+    { min: 84, grade: "B+", points: 3.2 },
+    { min: 80, grade: "B",  points: 3.0 },
+    { min: 76, grade: "B-", points: 2.8 },
+    { min: 72, grade: "C+", points: 2.6 },
+    { min: 68, grade: "C",  points: 2.4 },
+    { min: 64, grade: "C-", points: 2.2 },
+    { min: 60, grade: "D+", points: 2.0 },
+    { min: 55, grade: "D",  points: 1.5 },
+    { min: 50, grade: "D-", points: 1.0 },
+    { min: 0,  grade: "F",  points: 0.0 }
+];
+
+const storageKey = "GPAly_BIS_simple_v1_1";
+
+function readStorage() {
+    try {
+        return JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch {
+        return {};
+    }
+}
+
+const saved = readStorage();
+
+const defaultCourses = [
+    {
+        code: "BIN201",
+        en: "Fundamentals of Programming",
+        ar: "أساسيات البرمجة",
+        hours: 3,
+        included: true,
+        color: "#6366f1",
+        icon: '<path d="M8 6L2 12L8 18M16 6L22 12L16 18M14 4L10 20"/>'
+    },
+    {
+        code: "BIN202",
+        en: "Database Management Systems",
+        ar: "نظم إدارة قواعد البيانات",
+        hours: 3,
+        included: true,
+        color: "#0ea5e9",
+        icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5V19C4 23 20 23 20 19V5M4 12C4 16 20 16 20 12"/>'
+    },
+    {
+        code: "BIN204",
+        en: "Enterprise Resource Planning (ERP) Systems",
+        ar: "نظم تخطيط موارد المؤسسات",
+        hours: 3,
+        included: true,
+        color: "#a855f7",
+        icon: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'
+    },
+    {
+        code: "BMA203",
+        en: "Business Environment and Ethics",
+        ar: "بيئة الأعمال والأخلاقيات",
+        hours: 3,
+        included: true,
+        color: "#e59a23",
+        icon: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4H16V7M3 12H21M10 12V15H14V12"/>'
+    },
+    {
+        code: "BOT201",
+        en: "Intensive English for Academic Study (1)",
+        ar: "اللغة الإنجليزية المكثفة للدراسة الأكاديمية (1)",
+        hours: 2,
+        included: true,
+        color: "#10b981",
+        icon: '<path d="M12 6Q7 2 2 5V19Q7 16 12 20Q17 16 22 19V5Q17 2 12 6V20"/>'
+    },
+    {
+        code: "UNI07",
+        en: "Communication Skills",
+        ar: "مهارات التواصل",
+        hours: 2,
+        included: false,
+        color: "#ec4899",
+        icon: '<path d="M21 11.5A8.5 8.5 0 0 1 12 20A10 10 0 0 1 7 19L3 21L4 16A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11H16M8 14H13"/>'
+    }
+];
+
+// Abs applies to absence without an accepted excuse. The table excludes
+// Con, I and W from GPA hours. Transfer credit (T) is not specified.
+const specialGrades = [
+    { grade: "Abs", points: 0, label: "absence" },
+    { grade: "Con", points: null, label: "continued" },
+    { grade: "I", points: null, label: "incomplete" },
+    { grade: "W", points: null, label: "withdrawn" }
+];
+
+const courses = defaultCourses;
+const gpaCourses = courses.filter(c => c.included);
+const currentHours = gpaCourses.reduce((sum, course) => sum + course.hours, 0);
+const regularHours = 24;
+
+let lang = saved.lang === "ar" ? "ar" : "en";
+
+let theme = ["light", "dark"].includes(saved.theme)
+    ? saved.theme
+    : (window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light");
+
+let tab = "gpa";
+
+let mode = saved.mode === "grades"
+    ? "grades" : "marks";
+
+let entries = courses.map((course, i) => {
+    const old = saved.entries?.[i];
+
+    return {
+        mark: typeof old?.mark === "string" ? old.mark : "",
+        grade: [...scale, ...specialGrades].some(s => s.grade === old?.grade)
+            ? old.grade : ""
+    };
+});
+
+$("oldGPA").value = saved.oldGPA ?? "";
+$("studentType").value = saved.studentType === "custom" ? "custom" : "regular";
+$("oldHours").value = saved.oldHours ?? "";
+$("targetGPA").value = saved.targetGPA ?? "";
+
+const t = key => translations[lang][key] || key;
+
+function save() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify({
+            lang,
+            theme,
+            mode,
+            entries,
+            oldGPA: $("oldGPA").value,
+            oldHours: $("oldHours").value,
+            studentType: $("studentType").value,
+            targetGPA: $("targetGPA").value
+        }));
+    } catch {
+        // The calculator works even without local storage.
+    }
+}
+
+function gradeFromMark(value) {
+    if (value === "" || value === null) return null;
+
+    const score = Number(value);
+
+    if (!Number.isFinite(score) || score < 0 || score > 100) {
+        return null;
+    }
+
+    return scale.find(item => score >= item.min);
+}
+
+function entryGrade(i) {
+    const entry = entries[i];
+
+    return [...scale, ...specialGrades].find(item => item.grade === entry.grade) || null;
+}
+
+function displayNumber(value, decimals = 2) {
+    const factor = 10 ** decimals;
+
+    return (
+        Math.round((value + 1e-10) * factor) / factor
+    ).toFixed(decimals);
+}
+
+function renderCourses() {
+    $("courseList").innerHTML = "";
+
+    courses.forEach((course, i) => {
+        const card = document.createElement("article");
+
+        card.className = "course";
+        card.style.setProperty("--icon", course.color);
+
+        const gradeOptions = [...scale, ...specialGrades].map(item =>
+            `<option value="${item.grade}">${item.grade}${item.label ? " — " + t(item.label) : ""}</option>`
+        ).join("");
+
+        const inputHTML = mode === "marks"
+            ? `<input type="number"
+                      min="0" max="100" step="any"
+                      inputmode="decimal"
+                      id="course${i}"
+                      placeholder="${t("enter")}">`
+            : `<select id="course${i}">
+                    <option value="">${t("choose")}</option>
+                    ${gradeOptions}
+               </select>`;
+
+        card.innerHTML = `
+            <div class="course-header">
+                <div class="course-icon">
+                    <svg width="23" height="23"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linejoin="round"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+                        ${course.icon}
+                    </svg>
+                </div>
+
+                <div>
+                    <label class="course-name"
+                           for="course${i}">
+                        <span class="course-label"></span>
+                    </label>
+
+                    <div class="course-meta">
+                        <span dir="ltr" class="course-code"></span>
+                        <span>•</span>
+                        <span dir="ltr">${course.hours} CH</span>
+
+                        ${!course.included
+                            ? `<span class="non-gpa">${t("nonGPA")}</span>`
+                            : ""}
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-bottom">
+                ${inputHTML}
+
+                <div class="badge" id="gradeBadge${i}">
+                    <span dir="ltr">—</span>
+                    <small>${t("grade")}</small>
+                </div>
+
+                <div class="badge" id="pointBadge${i}">
+                    <span dir="ltr">—</span>
+                    <small>${t("points")}</small>
+                </div>
+            </div>
+        `;
+
+        $("courseList").appendChild(card);
+        card.querySelector(".course-label").textContent = course[lang];
+        card.querySelector(".course-code").textContent = course.code;
+
+        const input = $("course" + i);
+
+        if (mode === "marks") {
+            input.value = entries[i].mark;
+
+            if (!input.value && entries[i].grade) {
+                input.placeholder = entries[i].grade + " · " + t("grade");
+            }
+        } else {
+            input.value = entries[i].grade;
+        }
+
+        input.addEventListener("input", () => {
+            if (mode === "marks") {
+                entries[i].mark = input.value;
+
+                const result = gradeFromMark(input.value);
+
+                entries[i].grade = result?.grade || "";
+                input.placeholder = t("enter");
+
+            } else {
+                const previous = entries[i].grade;
+
+                entries[i].grade = input.value;
+
+                if (previous !== input.value) {
+                    entries[i].mark = "";
+                }
+            }
+
+            updateBadge(i);
+            updateProgress();
+            calculate(false);
+            save();
+        });
+
+        updateBadge(i);
+    });
+
+    updateProgress();
+}
+
+function updateBadge(i) {
+    const grade = entryGrade(i);
+    const input = $("course" + i);
+
+    const invalid = mode === "marks" &&
+        (input.validity.badInput ||
+        (input.value !== "" && !grade));
+
+    input.classList.toggle("invalid", invalid);
+    input.setAttribute("aria-invalid", String(invalid));
+
+    const g = $("gradeBadge" + i);
+    const p = $("pointBadge" + i);
+
+    g.className = "badge";
+    p.className = "badge";
+
+    g.querySelector("span").textContent =
+        grade ? grade.grade : "—";
+
+    p.querySelector("span").textContent =
+        grade && grade.points !== null ? grade.points.toFixed(2) : "—";
+
+    if (!grade || grade.points === null) return;
+
+    const style = grade.points >= 3.4
+        ? "excellent"
+        : grade.points === 0
+        ? "failed"
+        : "filled";
+
+    g.classList.add(style);
+    p.classList.add(style);
+}
+
+function updateProgress() {
+    const completed = courses.reduce((count, course, i) => {
+        return count + (course.included && entryGrade(i) ? 1 : 0);
+    }, 0);
+
+    $("progressText").textContent =
+        `${completed} / ${gpaCourses.length}`;
+
+    $("progressBar").style.width =
+        `${completed / gpaCourses.length * 100}%`;
+}
+
+function renderScale() {
+    $("scaleBody").innerHTML = scale.map((item, i) => {
+        const range = i === 0
+            ? "96 – 100"
+            : `${item.min} – &lt; ${scale[i - 1].min}`;
+
+        return `
+            <tr>
+                <td dir="ltr">${range}</td>
+                <td dir="ltr">${item.grade}</td>
+                <td>${item.points.toFixed(2)}</td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function updateTheme() {
+    document.documentElement.dataset.theme = theme;
+
+    $("themeBtn").textContent = theme === "dark" ? "☀" : "☾";
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content",
+            theme === "dark" ? "#0c1020" : "#f5f6fc"
+        );
+}
+
+function updateHoursNote() {
+    const custom = $("studentType").value === "custom";
+    $("customHoursField").hidden = !custom;
+    $("hoursNote").textContent = t(custom ? "customHoursNote" : "hoursNote");
+}
+
+function updateLanguage() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    $("langBtn").textContent =
+        lang === "en" ? "العربية" : "English";
+
+    $("langBtn").setAttribute("aria-label", t("changeLang"));
+    $("themeBtn").setAttribute("aria-label", t("theme"));
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+    });
+
+    updateHoursNote();
+    renderCourses();
+    renderScale();
+    updateTabs();
+}
+
+function updateTabs() {
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+
+    document.querySelectorAll("[data-mode]").forEach(btn => {
+        const active = btn.dataset.mode === mode;
+
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+
+    $("previousPanel").hidden = tab === "gpa";
+    $("targetField").hidden = tab !== "target";
+    $("coursesPanel").hidden = tab === "target";
+
+    $("calculateBtn").textContent =
+        tab === "gpa" ? t("calcGPA")
+        : tab === "cgpa" ? t("calcCGPA")
+        : t("calcTarget");
+
+    calculate(false);
+}
+
+function semesterData() {
+    // Grade points are stored as tenths to minimize
+    // floating-point errors during accumulation.
+
+    let pointsTenths = 0;
+    let passed = 0;
+    let hours = 0;
+    let counted = 0;
+
+    for (let i = 0; i < courses.length; i++) {
+        const course = courses[i];
+
+        if (!course.included) continue;
+
+        const grade = entryGrade(i);
+
+        if (!grade) return null;
+
+        if (grade.points === null) continue;
+        hours += course.hours;
+        counted++;
+        pointsTenths +=
+            Math.round(grade.points * 10) * course.hours;
+
+        if (grade.points > 0) passed++;
+    }
+
+    const qualityPoints = pointsTenths / 10;
+
+    return {
+        qualityPoints,
+        gpa: hours ? qualityPoints / hours : null,
+        passed,
+        hours,
+        counted
+    };
+}
+
+function previousData() {
+    const hours = $("studentType").value === "custom"
+        ? Number($("oldHours").value) : regularHours;
+    const oldValue = $("oldGPA").value;
+    const oldGPA = Number(oldValue);
+    if (!Number.isInteger(hours) || hours <= 0) return { error: "invalidHours" };
+    if (oldValue === "" || !Number.isFinite(oldGPA) || oldGPA < 0 || oldGPA > 4)
+        return { error: "invalidOld" };
+    return { hours, points: oldGPA * hours, gpa: oldGPA };
+}
+
+function stat(label, value) {
+    return `
+        <div class="result-stat">
+            <span>${label}</span>
+            <strong dir="ltr">${value}</strong>
+        </div>
+    `;
+}
+
+function setResult(value, title, decimals = 2) {
+    $("resultPanel").hidden = false;
+    $("resultTitle").textContent = title;
+    $("outOf").hidden = false;
+
+    $("resultValue").style.fontSize =
+        decimals === 3 ? "34px" : "40px";
+
+    $("resultValue").textContent =
+        displayNumber(value, decimals);
+
+    const ratio = Math.min(1, Math.max(0, value / 4));
+    const circumference = 2 * Math.PI * 74;
+
+    $("resultRing").style.strokeDasharray = circumference;
+
+    $("resultRing").style.strokeDashoffset =
+        circumference * (1 - ratio);
+}
+
+function calculate(explicit = false) {
+    $("error").textContent = "";
+    $("resultChange").hidden = true;
+    $("resultNote").textContent = "";
+
+    function fail(key) {
+        $("resultPanel").hidden = true;
+
+        if (explicit) {
+            $("error").textContent = t(key);
+
+            if (key === "invalidHours") $("oldHours").focus();
+        }
+
+        return false;
+    }
+
+    if (tab !== "target") {
+        const invalidInput = mode === "marks" && courses.some((course, i) => {
+            if (!course.included) return false;
+            const input = $("course" + i);
+            return input.validity.badInput ||
+                (input.value !== "" &&
+                (Number(input.value) < 0 || Number(input.value) > 100));
+        });
+
+        if (invalidInput) return fail("invalidMark");
+    }
+
+    if (tab === "gpa") {
+        const result = semesterData();
+
+        if (!result) return fail("fill");
+        if (!result.hours) return fail("noHours");
+
+        setResult(result.gpa, t("resultGPA"));
+
+        $("resultStats").classList.add("three");
+        $("resultStats").innerHTML =
+            stat(t("gpaHours"), result.hours) +
+            stat(t("passed"),
+                `${result.passed} / ${result.counted}`) +
+            stat(t("completed"), result.counted);
+
+        $("resultNote").textContent =
+            t("communicationNote");
+
+        return true;
+    }
+
+    const previous = previousData();
+
+    if (previous.error) return fail(previous.error);
+
+    const totalHours = previous.hours + currentHours;
+
+    const maximum =
+        (previous.points + currentHours * 4) / totalHours;
+
+    if (tab === "cgpa") {
+        const semester = semesterData();
+
+        if (!semester) return fail("fill");
+
+        const cgpa =
+            (previous.points + semester.qualityPoints)
+            / (previous.hours + semester.hours);
+
+        const change = cgpa - previous.gpa;
+
+        setResult(cgpa, t("resultCGPA"));
+
+        $("resultStats").classList.add("three");
+        $("resultStats").innerHTML =
+            stat(t("semester"),
+                semester.gpa === null ? "—" : displayNumber(semester.gpa)) +
+            stat(t("old"),
+                displayNumber(previous.gpa)) +
+            stat(t("newHours"), previous.hours + semester.hours);
+
+        const changeEl = $("resultChange");
+        changeEl.hidden = false;
+
+        const roundedChange =
+            Number(displayNumber(Math.abs(change)));
+
+        changeEl.className =
+            "change" +
+            (change < 0 && roundedChange > 0
+                ? " negative" : "");
+
+        const arrow = roundedChange === 0
+            ? "●"
+            : change > 0 ? "▲ +" : "▼ −";
+
+        changeEl.textContent =
+            `${t("delta")}  ${arrow}${roundedChange.toFixed(2)}`;
+
+        $("resultNote").textContent = t("estimated");
+
+        return true;
+    }
+
+    const targetText = $("targetGPA").value;
+    const target = Number(targetText);
+
+    if (targetText === "" ||
+        !Number.isFinite(target) ||
+        target < 0 ||
+        target > 4) {
+        return fail("invalidTarget");
+    }
+
+    const required =
+        (target * totalHours - previous.points)
+        / currentHours;
+
+    const minimum = previous.points / totalHours;
+
+    if (required > 4 + 1e-10) {
+        setResult(4, t("resultTarget"));
+
+        $("resultValue").textContent = "> 4.00";
+        $("resultValue").style.fontSize = "32px";
+
+        $("resultNote").textContent = t("impossible");
+
+    } else {
+        const needed = Math.max(
+            0,
+            Math.min(4, required)
+        );
+
+        const safeDisplay =
+            Math.ceil((needed - 1e-10) * 1000) / 1000;
+
+        setResult(
+            Math.max(0, safeDisplay),
+            t("resultTarget"),
+            3
+        );
+
+        $("resultNote").textContent =
+            required <= 0
+                ? t("already")
+                : t("achievable");
+    }
+
+    $("resultNote").textContent += " " + t("targetNote") + " " + t("estimated");
+
+    $("resultStats").classList.remove("three");
+    $("resultStats").innerHTML =
+        stat(t("targetValue"), displayNumber(target)) +
+        stat(t("old"), displayNumber(previous.gpa)) +
+        stat(t("maxCGPA"), displayNumber(maximum)) +
+        stat(t("minimumCGPA"), displayNumber(minimum));
+
+    return true;
+}
+
+document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        tab = btn.dataset.tab;
+        updateTabs();
+    });
+});
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+
+        renderCourses();
+        updateTabs();
+        save();
+    });
+});
+
+$("langBtn").addEventListener("click", () => {
+    lang = lang === "en" ? "ar" : "en";
+
+    updateLanguage();
+    save();
+});
+
+$("themeBtn").addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+
+    updateTheme();
+    save();
+});
+
+["oldGPA", "oldHours", "studentType", "targetGPA"]
+    .forEach(id => {
+        $(id).addEventListener("input", () => {
+            updateHoursNote();
+            calculate(false);
+            save();
+        });
+    });
+
+$("calculateBtn").addEventListener("click", () => {
+    const success = calculate(true);
+
+    if (success) {
+        $("resultPanel").scrollIntoView({
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches ? "auto" : "smooth",
+            block: "center"
+        });
+    }
+});
+
+$("resetBtn").addEventListener("click", () => {
+    if (!confirm(t("confirmReset"))) return;
+
+    entries = courses.map(() => ({
+        mark: "",
+        grade: ""
+    }));
+
+    $("oldGPA").value = "";
+    $("oldHours").value = "";
+    $("studentType").value = "regular";
+    $("targetGPA").value = "";
+
+    renderCourses();
+    updateHoursNote();
+    calculate(false);
+    save();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+updateTheme();
+updateLanguage();
+</script>
+
+</body>
+</html>
