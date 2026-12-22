@@ -548,6 +548,170 @@ summary {
     color: var(--muted);
 }
 
+/* Cumulative result: academic progress, isolated from the other tabs. */
+.result.cgpa-result .result-title {
+    font-size: 19px;
+    color: var(--text);
+    font-weight: 750;
+}
+.cgpa-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    direction: ltr;
+    margin: 10px 0 16px;
+    color: var(--purple);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.cgpa-heading .cgpa-symbol {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: color-mix(in srgb, var(--purple) 13%, var(--card));
+    border-radius: 10px;
+}
+.cgpa-icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cgpa-change {
+    --trend: var(--accent);
+    background: color-mix(in srgb, var(--trend) 7%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--trend) 19%, var(--card));
+    border-radius: 16px;
+    margin: 22px 0 0;
+    padding: 15px 12px;
+    color: var(--trend);
+    font-variant-numeric: tabular-nums;
+}
+.cgpa-change.down { --trend: var(--target-down); }
+.cgpa-change.flat { --trend: var(--muted); }
+.cgpa-change-label { font-size: 13px; font-weight: 650; }
+.cgpa-delta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 6px 0 13px;
+}
+.cgpa-delta small { font-size: 15px; }
+.cgpa-comparison {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    direction: ltr;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--trend) 20%, var(--card));
+}
+html[lang="en"] .cgpa-comparison { flex-direction: row-reverse; }
+html[lang="en"] .cgpa-comparison > svg { transform: rotate(180deg); }
+.cgpa-comparison > div { flex: 1; min-width: 0; }
+.cgpa-comparison span { display: block; color: var(--muted); font-size: 12px; }
+.cgpa-comparison strong { display: block; font-size: 25px; color: var(--text); }
+.cgpa-comparison .cgpa-after strong { color: var(--trend); }
+.cgpa-comparison > svg { width: 28px; height: 28px; }
+.result-stats.cgpa-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 12px;
+}
+.cgpa-stat {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 15px 8px;
+}
+.cgpa-stat .cgpa-icon { color: var(--muted); }
+.cgpa-stat .cgpa-unit { font-weight: 800; font-size: 12px; }
+.result-stat.cgpa-stat strong { font-variant-numeric: tabular-nums; font-size: 25px; line-height: 1.2; margin: 0; }
+.cgpa-stat.semester-stat .cgpa-icon,
+.cgpa-stat.semester-stat .cgpa-unit,
+.cgpa-stat.semester-stat strong { color: var(--primary); }
+.cgpa-hours {
+    grid-column: 1 / -1;
+    padding: 16px;
+}
+.cgpa-hours-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-weight: 650;
+    font-size: 14px;
+}
+.cgpa-hours-title .cgpa-icon { color: var(--primary); }
+.cgpa-hours-total {
+    display: block;
+    margin: 6px 0 10px;
+    font-weight: 800;
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+}
+.cgpa-hours-total small { color: var(--muted); font-size: 14px; }
+.cgpa-hours-track {
+    display: flex;
+    direction: ltr;
+    height: 27px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--border);
+}
+.cgpa-hours-track > div {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: white;
+    font-size: 12px;
+    font-weight: 750;
+}
+.cgpa-hours-track .prior { background: #514acb; }
+.cgpa-hours-track .current { background: #8847c7; }
+.cgpa-hours-legend {
+    display: flex;
+    direction: ltr;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 11px;
+}
+.cgpa-hours-legend > div { display: flex; gap: 5px; align-items: baseline; min-width: 0; text-align: start; }
+.cgpa-hours-legend > div:last-child { text-align: end; }
+.cgpa-hours-legend i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #514acb; }
+.cgpa-hours-legend > div:last-child i { background: #8847c7; }
+.cgpa-hours .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (max-width: 360px) {
+    .cgpa-hours { padding: 13px 9px; }
+    .cgpa-comparison { gap: 5px; }
+    .cgpa-comparison strong { font-size: 23px; }
+    .cgpa-hours-legend { gap: 6px; }
+}
+
 /* Target CGPA summary, shown only for Target GPA results. */
 .target-goal-card {
     display: flex;
@@ -1099,6 +1263,12 @@ html[dir="rtl"] .hero h1 {
         </div>
     </div>
     <div class="result-title" id="resultTitle"></div>
+    <div class="cgpa-heading" id="cgpaHeading" hidden>
+        <span class="cgpa-symbol" aria-hidden="true">
+            <svg class="cgpa-icon" viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5-10-5ZM6 12v5c4 3 8 3 12 0v-5M22 10v7"/></svg>
+        </span>
+        <span>CGPA</span>
+    </div>
 
     <div class="ring-wrap">
         <svg viewBox="0 0 180 180" aria-hidden="true">
@@ -1146,7 +1316,6 @@ html[dir="rtl"] .hero h1 {
             </thead>
             <tbody id="scaleBody"></tbody>
         </table>
-        <p class="small" data-i18n="gradeExceptions"></p>
     </details>
 </section>
 
@@ -1200,7 +1369,7 @@ const translations = {
         reset: "↻  Reset All",
         gradingScale: "RST Grading Scale",
         resultGPA: "YOUR SEMESTER GPA",
-        resultCGPA: "YOUR NEW CGPA",
+        resultCGPA: "Your new cumulative result",
         resultTarget: "Required semester GPA to reach your goal",
         targetGoalLabel: "Your target cumulative GPA",
 
@@ -1228,7 +1397,12 @@ const translations = {
         disclaimer: "Independent student tool. Not an official university service.",
         theme: "Switch color theme",
         changeLang: "Change language",
-        delta: "CGPA change",
+        delta: "Change in cumulative GPA",
+        deltaFlat: "No change in cumulative GPA",
+        beforeSemester: "Before semester",
+        afterSemester: "After semester",
+        priorHoursLabel: "Previous hours",
+        currentHoursLabel: "Current semester hours",
         total: "Current CH",
 
         invalidMark: "Invalid score",
@@ -1238,7 +1412,6 @@ const translations = {
         withdrawn: "Withdrawn",
         noHours: "No courses currently count toward GPA.",
         targetNote: "Assumes all 14 GPA hours this semester.",
-        gradeExceptions: "Abs: zero points. Con, I, W: excluded from GPA hours.",
 
     },
 
@@ -1277,7 +1450,7 @@ const translations = {
         reset: "↻  مسح جميع البيانات",
         gradingScale: "جدول التقديرات بالجامعة",
         resultGPA: "معدلك الفصلي",
-        resultCGPA: "معدلك التراكمي الجديد",
+        resultCGPA: "نتيجتك التراكمية الجديدة",
         resultTarget: "المعدل الفصلي المطلوب لتحقيق هدفك",
         targetGoalLabel: "معدلك التراكمي المستهدف",
 
@@ -1305,7 +1478,12 @@ const translations = {
         disclaimer: "أداة طلابية مستقلة وليست خدمة رسمية تابعة للجامعة.",
         theme: "تغيير المظهر",
         changeLang: "تغيير اللغة",
-        delta: "التغير في المعدل",
+        delta: "التغير في المعدل التراكمي",
+        deltaFlat: "لا يوجد تغير في المعدل التراكمي",
+        beforeSemester: "قبل الترم",
+        afterSemester: "بعد الترم",
+        priorHoursLabel: "الساعات السابقة",
+        currentHoursLabel: "ساعات الترم الحالي",
         total: "ساعات الترم",
 
         invalidMark: "درجة غير صحيحة",
@@ -1315,7 +1493,6 @@ const translations = {
         withdrawn: "انسحاب",
         noHours: "لا توجد ساعات محتسبة في المعدل حاليًا.",
         targetNote: "الحساب على أساس 14 ساعة محتسبة في الترم.",
-        gradeExceptions: "Abs: صفر. حالات Con وI وW لا تدخل ساعاتها في المعدل.",
 
     }
 };
@@ -1816,6 +1993,50 @@ function targetStat(kind, label, value, scenario = "") {
     `;
 }
 
+function cgpaIcon(kind) {
+    const shapes = {
+        cap: '<path d="m2 10 10-5 10 5-10 5-10-5ZM6 12v5c4 3 8 3 12 0v-5M22 10v7"/>',
+        history: '<path d="M3 12a9 9 0 1 0 3-6.7M3 3v6h6M12 7v5l3 2"/>',
+        book: '<path d="M12 6v15M12 6C8 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-6-1-10 2Z"/>',
+        up: '<path d="m3 17 7-7 4 4 7-10M14 4h7v7"/>',
+        down: '<path d="m3 7 7 7 4-4 7 10M14 20h7v-7"/>',
+        flat: '<path d="M4 12h16"/>',
+        arrow: '<path d="M3 12h17m-6-6 6 6-6 6"/>'
+    };
+    return `<svg class="cgpa-icon" viewBox="0 0 24 24" aria-hidden="true">${shapes[kind]}</svg>`;
+}
+
+function cgpaStat(kind, label, unit, value) {
+    return `
+        <div class="result-stat cgpa-stat ${kind === "cap" ? "semester-stat" : ""}">
+            ${cgpaIcon(kind)}
+            <span>${label}</span>
+            <span class="cgpa-unit" dir="ltr">${unit}</span>
+            <strong dir="ltr">${value}</strong>
+        </div>`;
+}
+
+function cgpaHoursCard(prior, current) {
+    const total = prior + current;
+    const priorPercent = prior / total * 100;
+    const currentPercent = current / total * 100;
+    const priorInside = priorPercent >= 30 && String(prior).length <= 5;
+    const currentInside = currentPercent >= 30 && String(current).length <= 5;
+    return `
+        <div class="result-stat cgpa-hours">
+            <div class="cgpa-hours-title">${cgpaIcon("book")} ${t("newHours")}</div>
+            <div class="cgpa-hours-total" dir="ltr">${total} <small>CH</small></div>
+            <div class="cgpa-hours-track" aria-hidden="true">
+                <div class="prior" style="width:${priorPercent}%">${priorInside ? prior + " CH" : ""}</div>
+                <div class="current" style="width:${currentPercent}%">${currentInside ? "+" + current + " CH" : ""}</div>
+            </div>
+            <div class="cgpa-hours-legend">
+                <div><i aria-hidden="true"></i><div dir="auto">${t("priorHoursLabel")} ${priorInside ? `<bdi class="sr-only" dir="ltr">${prior} CH</bdi>` : `<bdi dir="ltr">(${prior} CH)</bdi>`}</div></div>
+                <div><i aria-hidden="true"></i><div dir="auto">${t("currentHoursLabel")} ${currentInside ? `<bdi class="sr-only" dir="ltr">${current} CH</bdi>` : `<bdi dir="ltr">(${current} CH)</bdi>`}</div></div>
+            </div>
+        </div>`;
+}
+
 function formatTarget(value) {
     // Keep the chosen target's precision; show at least two decimal places.
     return value === Number(value.toFixed(2))
@@ -1826,6 +2047,8 @@ function formatTarget(value) {
 function setResult(value, title, decimals = 2, target = null) {
     $("resultPanel").hidden = false;
     $("resultTitle").textContent = title;
+    $("resultPanel").classList.toggle("cgpa-result", tab === "cgpa");
+    $("cgpaHeading").hidden = tab !== "cgpa";
     $("targetGoalCard").hidden = target === null;
     $("targetGoalLabel").textContent = target === null ? "" : t("targetGoalLabel");
     $("targetGoalNumber").textContent = target === null ? "" : formatTarget(target);
@@ -1849,6 +2072,7 @@ function setResult(value, title, decimals = 2, target = null) {
 function calculate(explicit = false) {
     $("error").textContent = "";
     $("resultChange").hidden = true;
+    $("resultStats").classList.remove("cgpa-stats");
     $("resultNote").textContent = "";
 
     // Reveal results only after an explicit Calculate button click.
@@ -1926,31 +2150,34 @@ function calculate(explicit = false) {
 
         setResult(cgpa, t("resultCGPA"));
 
-        $("resultStats").classList.add("three");
+        $("resultStats").classList.remove("three");
+        $("resultStats").classList.add("cgpa-stats");
         $("resultStats").innerHTML =
-            stat(t("semester"),
+            cgpaStat("cap", t("semester"), "GPA",
                 semester.gpa === null ? "—" : displayNumber(semester.gpa)) +
-            stat(t("old"),
-                displayNumber(previous.gpa)) +
-            stat(t("newHours"), previous.hours + semester.hours);
+            cgpaStat("history", t("old"), "CGPA", displayNumber(previous.gpa)) +
+            cgpaHoursCard(previous.hours, semester.hours);
 
         const changeEl = $("resultChange");
+        const roundedChange = Number(displayNumber(Math.abs(change)));
+        const trend = roundedChange === 0 ? "flat" : change > 0 ? "up" : "down";
+        const sign = trend === "up" ? "+" : trend === "down" ? "−" : "";
+
+        changeEl.className = "cgpa-change " + trend;
+        changeEl.innerHTML = `
+            <div class="cgpa-change-label">${t(trend === "flat" ? "deltaFlat" : "delta")}</div>
+            <div class="cgpa-delta" dir="ltr">
+                ${cgpaIcon(trend)}
+                <span>${sign}${roundedChange.toFixed(2)} <small>CGPA</small></span>
+            </div>
+            <div class="cgpa-comparison">
+                <div><span dir="auto">${t("beforeSemester")}</span>
+                    <strong dir="ltr">${displayNumber(previous.gpa)}</strong></div>
+                ${cgpaIcon("arrow")}
+                <div class="cgpa-after"><span dir="auto">${t("afterSemester")}</span>
+                    <strong dir="ltr">${displayNumber(cgpa)}</strong></div>
+            </div>`;
         changeEl.hidden = false;
-
-        const roundedChange =
-            Number(displayNumber(Math.abs(change)));
-
-        changeEl.className =
-            "change" +
-            (change < 0 && roundedChange > 0
-                ? " negative" : "");
-
-        const arrow = roundedChange === 0
-            ? "●"
-            : change > 0 ? "▲ +" : "▼ −";
-
-        changeEl.textContent =
-            `${t("delta")}  ${arrow}${roundedChange.toFixed(2)}`;
 
         $("resultNote").textContent = t("estimated");
 
@@ -2033,9 +2260,12 @@ document.querySelectorAll("[data-mode]").forEach(btn => {
 });
 
 $("langBtn").addEventListener("click", () => {
+    const hadResult = !$("resultPanel").hidden;
     lang = lang === "en" ? "ar" : "en";
 
     updateLanguage();
+    // Translate an already-calculated result without revealing a new one.
+    if (hadResult) calculate(true);
     save();
 });
 
