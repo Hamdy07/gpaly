@@ -1660,6 +1660,12 @@ function calculate(explicit = false) {
     $("resultChange").hidden = true;
     $("resultNote").textContent = "";
 
+    // Reveal results only after an explicit Calculate button click.
+    if (!explicit) {
+        $("resultPanel").hidden = true;
+        return false;
+    }
+
     function fail(key) {
         $("resultPanel").hidden = true;
 
