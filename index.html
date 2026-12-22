@@ -22,6 +22,8 @@
     --accent: #07865f;
     --accent-bg: #e4f8ef;
     --danger: #df435c;
+    --target-up: #07865f;
+    --target-down: #b83f50;
     --warn: #b7791f;
     --shadow: 0 5px 24px rgba(33, 44, 90, .045);
     --gradient: linear-gradient(125deg, #4f46df, #8050e9);
@@ -39,6 +41,8 @@ html[data-theme="dark"] {
     --accent: #4adeac;
     --accent-bg: #123c36;
     --danger: #fb8292;
+    --target-up: #4adeac;
+    --target-down: #fda4af;
     --warn: #f8c467;
     --shadow: 0 5px 24px rgba(0, 0, 0, .12);
     color-scheme: dark;
@@ -544,6 +548,72 @@ summary {
     color: var(--muted);
 }
 
+/* Target CGPA summary, shown only for Target GPA results. */
+.target-goal-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 100%;
+    padding: 13px 12px;
+    margin: 0 0 18px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    text-align: start;
+}
+.target-goal-symbol {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--gradient);
+    border-radius: 12px;
+}
+.target-goal-symbol svg {
+    width: 25px;
+    height: 25px;
+}
+.target-goal-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.target-goal-label {
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--muted);
+}
+.target-goal-value {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    direction: ltr;
+    justify-content: flex-start;
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+}
+.target-goal-number {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+.target-goal-unit {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--muted);
+}
+@media (max-width: 360px) {
+    .target-goal-card { gap: 9px; padding: 12px 8px; }
+    .target-goal-symbol { width: 40px; height: 40px; flex-basis: 40px; }
+    .target-goal-number { font-size: 23px; }
+}
 .ring-wrap {
     position: relative;
     width: 184px;
@@ -616,6 +686,47 @@ summary {
     margin-top: 4px;
 }
 
+/* Target GPA cards: neutral backgrounds, semantic accent colors. */
+.result-stat.target-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 114px;
+    padding: 12px 7px;
+}
+.target-stat .target-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-bottom: 1px;
+    color: var(--muted);
+}
+.target-stat strong {
+    font-variant-numeric: tabular-nums;
+    font-size: 24px;
+    line-height: 1.12;
+    margin: 1px 0 0;
+}
+.target-stat.target-goal .target-icon,
+.target-stat.target-goal strong { color: var(--primary); }
+.target-stat.target-history strong { color: var(--text); }
+.target-stat.target-high .target-icon,
+.target-stat.target-high strong { color: var(--target-up); }
+.target-stat.target-low .target-icon,
+.target-stat.target-low strong { color: var(--target-down); }
+.target-stat .target-hint {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+.target-stat .target-hint bdi {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text);
+}
+
 .change {
     display: inline-block;
     background: var(--accent-bg);
@@ -681,35 +792,58 @@ footer {
     color: var(--muted);
 }
 
+/* Creator Signature: centered and direction-independent in both languages. */
 .creator {
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 10px 13px 10px 9px;
-    margin-top: 18px;
-    border: 1px solid #ffffff45;
-    border-radius: 16px;
-    background: #ffffff17;
-    text-align: left;
-    max-width: 100%;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 17px 0 0;
+    margin: 20px auto 0;
+    border-top: 1px solid #ffffff35;
+    text-align: center;
+    direction: ltr;
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.3;
 }
-.creator-mark {
-    display: grid;
-    place-items: center;
-    width: 39px;
-    height: 39px;
-    flex: 0 0 39px;
-    background: #fff;
-    color: #5546df;
-    border-radius: 12px;
-    font-weight: 850;
+.creator-brand {
     font-size: 15px;
-    letter-spacing: -.6px;
-    box-shadow: 0 3px 12px #23206026;
+    font-weight: 750;
+    letter-spacing: .35px;
 }
-.creator-text { display: flex; flex-direction: column; line-height: 1.25; }
-.creator-text span { font-size: 10px; opacity: .92; font-weight: 600; }
-.creator-text strong { font-size: 15px; font-weight: 750; }
+.creator-byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #f3edff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.creator-byline::before,
+.creator-byline::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: #ffffff66;
+}
+.creator-name {
+    font-size: clamp(21px, 5.5vw, 27px);
+    font-weight: 800;
+    letter-spacing: -.35px;
+    overflow-wrap: anywhere;
+}
+.creator-code {
+    display: block;
+    width: 22px;
+    height: 22px;
+    color: #e4d8ff;
+    margin-top: 2px;
+}
 #hoursNote { margin-top: 8px; }
 .course-bottom > * { min-width: 0; }
 .course-bottom select { text-overflow: ellipsis; }
@@ -721,9 +855,8 @@ footer {
 .result-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media(max-width: 400px) {
     .result-stats.three .result-stat strong { font-size: 17px; }
-    .creator { margin-top: 15px; padding: 8px 11px 8px 8px; }
-    .creator-mark { width: 33px; height: 33px; flex-basis: 33px; }
-    .creator-text strong { font-size: 14px; }
+    .creator { margin-top: 17px; padding-top: 14px; gap: 6px; }
+    .creator-name { font-size: clamp(20px, 5.5vw, 23px); }
 }
 
 
@@ -863,9 +996,15 @@ html[dir="rtl"] .hero h1 {
             <span data-i18n="gpaHours"></span>
         </div>
     </div>
-    <div class="creator" dir="ltr" aria-label="Developed by Hamdy Mohamed">
-        <span class="creator-mark" aria-hidden="true">HM</span>
-        <div class="creator-text"><span>Developed by</span><strong>Hamdy Mohamed</strong></div>
+    <div class="creator" dir="ltr" lang="en" aria-label="GPAly, developed by Hamdy Mohamed">
+        <span class="creator-brand">GPAly</span>
+        <span class="creator-byline">Developed by</span>
+        <strong class="creator-name">Hamdy Mohamed</strong>
+        <svg class="creator-code" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+            <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>
+        </svg>
     </div>
 </section>
 
@@ -942,6 +1081,23 @@ html[dir="rtl"] .hero h1 {
 <section class="panel result"
          id="resultPanel" aria-live="polite" hidden>
 
+    <div class="target-goal-card" id="targetGoalCard" hidden>
+        <span class="target-goal-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1"/>
+            </svg>
+        </span>
+        <div class="target-goal-text">
+            <span class="target-goal-label" id="targetGoalLabel"></span>
+            <div class="target-goal-value" dir="ltr">
+                <strong class="target-goal-number" id="targetGoalNumber"></strong>
+                <span class="target-goal-unit">CGPA</span>
+            </div>
+        </div>
+    </div>
     <div class="result-title" id="resultTitle"></div>
 
     <div class="ring-wrap">
@@ -1045,14 +1201,16 @@ const translations = {
         gradingScale: "RST Grading Scale",
         resultGPA: "YOUR SEMESTER GPA",
         resultCGPA: "YOUR NEW CGPA",
-        resultTarget: "REQUIRED SEMESTER GPA",
+        resultTarget: "Required semester GPA to reach your goal",
+        targetGoalLabel: "Your target cumulative GPA",
 
         passed: "Passed Courses",
         completed: "GPA Courses",
         old: "Previous CGPA",
         newHours: "Total GPA Hours",
-        maxCGPA: "Maximum CGPA",
-        minimumCGPA: "Minimum CGPA",
+        maxCGPA: "Highest possible CGPA",
+        minimumCGPA: "Lowest possible CGPA",
+        targetScenario: "If you earn",
         targetValue: "Target CGPA",
         fill: "Enter all five GPA course grades correctly.",
         invalidOld: "Enter a valid previous CGPA from 0 to 4.",
@@ -1120,14 +1278,16 @@ const translations = {
         gradingScale: "جدول التقديرات بالجامعة",
         resultGPA: "معدلك الفصلي",
         resultCGPA: "معدلك التراكمي الجديد",
-        resultTarget: "المعدل الفصلي المطلوب",
+        resultTarget: "المعدل الفصلي المطلوب لتحقيق هدفك",
+        targetGoalLabel: "معدلك التراكمي المستهدف",
 
         passed: "المواد الناجحة",
         completed: "المواد المحتسبة",
         old: "التراكمي السابق",
         newHours: "إجمالي ساعات المعدل",
-        maxCGPA: "أقصى معدل تراكمي",
-        minimumCGPA: "أدنى معدل تراكمي",
+        maxCGPA: "أعلى تراكمي ممكن",
+        minimumCGPA: "أقل تراكمي ممكن",
+        targetScenario: "لو جبت",
         targetValue: "المعدل المستهدف",
         fill: "أدخل درجات المواد الخمس المحتسبة بشكل صحيح.",
         invalidOld: "أدخل معدلًا تراكميًا سابقًا صحيحًا من صفر إلى 4.",
@@ -1635,9 +1795,40 @@ function stat(label, value) {
     `;
 }
 
-function setResult(value, title, decimals = 2) {
+function targetStat(kind, label, value, scenario = "") {
+    const shapes = {
+        goal: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+        history: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6M12 7v5l3 2"/>',
+        high: '<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',
+        low: '<path d="m3 7 6 6 4-4 8 8M15 17h6v-6"/>'
+    };
+    return `
+        <div class="result-stat target-stat target-${kind}">
+            <svg class="target-icon" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                ${shapes[kind]}
+            </svg>
+            <span>${label}</span>
+            <strong dir="ltr">${value}</strong>
+            ${scenario ? `<span class="target-hint">${t("targetScenario")} <bdi dir="ltr">GPA = ${scenario}</bdi></span>` : ""}
+        </div>
+    `;
+}
+
+function formatTarget(value) {
+    // Keep the chosen target's precision; show at least two decimal places.
+    return value === Number(value.toFixed(2))
+        ? displayNumber(value)
+        : String(value);
+}
+
+function setResult(value, title, decimals = 2, target = null) {
     $("resultPanel").hidden = false;
     $("resultTitle").textContent = title;
+    $("targetGoalCard").hidden = target === null;
+    $("targetGoalLabel").textContent = target === null ? "" : t("targetGoalLabel");
+    $("targetGoalNumber").textContent = target === null ? "" : formatTarget(target);
     $("outOf").hidden = false;
 
     $("resultValue").style.fontSize =
@@ -1663,11 +1854,13 @@ function calculate(explicit = false) {
     // Reveal results only after an explicit Calculate button click.
     if (!explicit) {
         $("resultPanel").hidden = true;
+        $("targetGoalCard").hidden = true;
         return false;
     }
 
     function fail(key) {
         $("resultPanel").hidden = true;
+        $("targetGoalCard").hidden = true;
 
         if (explicit) {
             $("error").textContent = t(key);
@@ -1781,7 +1974,7 @@ function calculate(explicit = false) {
     const minimum = previous.points / totalHours;
 
     if (required > 4 + 1e-10) {
-        setResult(4, t("resultTarget"));
+        setResult(4, t("resultTarget"), 2, target);
 
         $("resultValue").textContent = "> 4.00";
         $("resultValue").style.fontSize = "32px";
@@ -1800,7 +1993,8 @@ function calculate(explicit = false) {
         setResult(
             Math.max(0, safeDisplay),
             t("resultTarget"),
-            3
+            3,
+            target
         );
 
         $("resultNote").textContent =
@@ -1813,10 +2007,10 @@ function calculate(explicit = false) {
 
     $("resultStats").classList.remove("three");
     $("resultStats").innerHTML =
-        stat(t("targetValue"), displayNumber(target)) +
-        stat(t("old"), displayNumber(previous.gpa)) +
-        stat(t("maxCGPA"), displayNumber(maximum)) +
-        stat(t("minimumCGPA"), displayNumber(minimum));
+        targetStat("goal", t("targetValue"), formatTarget(target)) +
+        targetStat("history", t("old"), displayNumber(previous.gpa)) +
+        targetStat("high", t("maxCGPA"), displayNumber(maximum), "4.00") +
+        targetStat("low", t("minimumCGPA"), displayNumber(minimum), "0.00");
 
     return true;
 }
